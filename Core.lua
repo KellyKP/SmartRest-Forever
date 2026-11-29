@@ -9,7 +9,6 @@ ns.defaults = {
     maintainHealthPot = true,
     maintainManaPot   = true,
     avoidQuest        = true, -- never pick quest items
-    skipBuffFood      = true, -- Food/Drink only use plain restoring items, not buff food
     warnings          = true, -- on-screen message for food/drink in combat or an empty category
 }
 
@@ -29,7 +28,7 @@ function ns.Chat(msg)
 end
 
 -- Saved variables left over from the developer test builds
-local OBSOLETE = { "debugMode", "consolePos", "menuMode", "menuTest", "menuInspect", "blocked" }
+local OBSOLETE = { "debugMode", "consolePos", "menuMode", "menuTest", "menuInspect", "blocked", "skipBuffFood" }
 
 local EVENTS = CreateFrame("Frame")
 EVENTS:RegisterEvent("ADDON_LOADED")
@@ -60,10 +59,12 @@ SlashCmdList.SMARTREST = function(msg)
         ns.Macros:Check(msg:match("^check%s+(%S+)%s*(%d*)"))
     elseif msg:match("^never") or msg:match("^allow") or msg:match("^reserve") or msg == "protected" then
         ns.Protection:Slash(msg)
+    elseif msg == "why" then
+        ns.Scanner:Explain()
     elseif msg == "scan" then
         ns.Macros:ScanNow()
     elseif msg == "help" or msg == "?" then
-        ns.Chat("/smartrest opens the settings. /smartrest scan updates the macros now. " ..
+        ns.Chat("/smartrest opens the settings. /smartrest scan updates the macros now. /smartrest why shows what each macro picked and why. " ..
             "/smartrest never|allow|reserve <item id or link> [amount], /smartrest protected.")
     elseif not (ns.Options and ns.Options:Open()) then
         ns.Chat("Settings are unavailable. Try /smartrest help.")

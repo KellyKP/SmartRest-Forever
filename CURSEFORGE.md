@@ -11,7 +11,7 @@ SmartRest keeps four character macros up to date for you. Drag them onto your ac
 - **Food**: the best health-restoring food you can eat.
 - **Drink**: the best mana-restoring drink you can drink.
 - **Health Pot / Mana Pot**: your strongest healing or mana potion.
-- **Buff food stays safe.** Food and Drink skip items that give Well Fed or other buffs, so you don't burn your raid food while resting. (Can be turned off.)
+- **Buff food counts too.** Food or drink that also gives Well Fed works like any other, as long as it heals or restores mana.
 - **On-screen warnings.** Try to eat or drink in combat and SmartRest tells you that you can't. Press a button with nothing left in your bags and it tells you that you're out ("Out of health potions!"), even mid-fight.
 - **Protected items.** Mark items as *Never consume*, or *Reserve* a number to keep.
 - **Combat-safe.** Macros only change out of combat.
@@ -27,6 +27,7 @@ SmartRest keeps four character macros up to date for you. Drag them onto your ac
 
 - `/smartrest`: open settings
 - `/smartrest scan`: update the macros now
+- `/smartrest why`: show what each macro picked and why
 - `/smartrest never <item>`: never use an item
 - `/smartrest reserve <item> <amount>`: keep a number of an item
 - `/smartrest allow <item>`: clear a rule

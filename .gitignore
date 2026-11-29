@@ -1,11 +1,7 @@
-# Packaged builds
-.release/
 *.zip
-
-# OS / editor clutter
 .DS_Store
 Thumbs.db
 desktop.ini
-.vscode/
-.idea/
-*.swp
+Build/
+CLAUDE.md
+tools/

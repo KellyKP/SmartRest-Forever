@@ -1,10 +1,11 @@
 package-as: SmartRest
 
-ignore:
-  - docs
-  - README.md
-  - CURSEFORGE.md
-
 manual-changelog:
   filename: CHANGELOG.md
   markup-type: markdown
+
+ignore:
+  - docs
+  - CURSEFORGE.md
+  - tools
+  - Build

@@ -1,7 +1,7 @@
 -- SmartRest: reads the items in your bags and picks the best one for each macro.
 --   Food       restores health while you sit (and does not restore mana)
 --   Drink      restores mana while you sit
---   Food and Drink skip items that also give a buff (Well Fed etc.) unless that option is off.
+--   Food and drink that also give a buff (Well Fed etc.) count too, as long as they heal.
 --   Health Pot a potion that restores health
 --   Mana Pot   a potion that restores mana
 -- English tooltips only. The scanner only reads; it never changes anything.
@@ -72,9 +72,6 @@ local function Parse(lines, classID, subClassID)
         if not h then h = low:match("restores [%d,]+ mana and ([%d,]+) health") end
         f.sitHealth = h and Num(h)
         f.sitMana = m and Num(m)
-        -- buff food / drink: worth saving, not for plain resting
-        f.buff = (low:find("well fed", 1, true) or low:find("if you spend at least", 1, true)
-            or low:find("also increases", 1, true)) and true or false
     elseif classID == nil or (classID == 0 and (subClassID == nil or subClassID == 1)) then
         -- potions: instant, "Use: Restores ..."
         f.potHealth = PotionAmount(low, "health")
@@ -89,10 +86,9 @@ end
 
 -- what an item is worth in each category (nil = not that kind of item)
 local function Amounts(f)
-    local rest = not (f.buff and ns.db.skipBuffFood)
     return {
-        food      = (rest and f.sitHealth and not f.sitMana) and f.sitHealth or nil,
-        drink     = rest and f.sitMana or nil,
+        food      = (f.sitHealth and not f.sitMana) and f.sitHealth or nil,
+        drink     = f.sitMana,
         healthpot = f.potHealth,
         manapot   = f.potMana,
     }
@@ -117,7 +113,7 @@ end
 --   incomplete = true when some item text was not loaded yet (scan again shortly)
 function S:Scan()
     local picks, incomplete = {}, false
-    local owned, where = {}, {}
+    local owned, where, seen = {}, {}, {}
     local last = NUM_TOTAL_EQUIPPED_BAG_SLOTS or ((NUM_BAG_SLOTS or 4) + 1)
     for bag = 0, last do
         local n = ns.Safe(C_Container.GetContainerNumSlots, bag) or 0
@@ -141,18 +137,45 @@ function S:Scan()
                 facts = Parse(Lines(where[id][1], where[id][2]), classID, subClassID)
                 if facts then cache[id] = facts else incomplete = true end
             end
-            if facts and facts.minLevel <= level
-                and not (avoidQuest and facts.quest)
-                and ns.Protection:CanSelect(id, count) then
+            if facts then
+                local why
+                if facts.minLevel > level then why = "needs level " .. facts.minLevel
+                elseif avoidQuest and facts.quest then why = "quest item"
+                elseif not ns.Protection:CanSelect(id, count) then why = "protected" end
                 for cat, amount in pairs(Amounts(facts)) do
-                    local best = picks[cat]
-                    if not best or amount > best.amount or (amount == best.amount and id < best.id) then
-                        picks[cat] = { id = id, amount = amount, owned = count }
+                    seen[#seen + 1] = { cat = cat, id = id, amount = amount, owned = count, why = why }
+                    if not why then
+                        local best = picks[cat]
+                        if not best or amount > best.amount or (amount == best.amount and id < best.id) then
+                            picks[cat] = { id = id, amount = amount, owned = count }
+                        end
                     end
                 end
             end
         end
     end
     for _, p in pairs(picks) do p.name = ItemName(p.id) end
+    S.seen = seen
     return picks, incomplete
+end
+
+-- /smartrest why: what the last scan found for each macro, and why items were skipped
+function S:Explain()
+    local picks = ns.Scanner:Scan()
+    local any = false
+    for _, cat in ipairs(ns.Macros.CATS) do
+        local list = {}
+        for _, e in ipairs(S.seen or {}) do if e.cat == cat.key then list[#list + 1] = e end end
+        table.sort(list, function(a, b) return a.amount > b.amount end)
+        local p = picks[cat.key]
+        ns.Chat(cat.label .. ": " .. (p and ("|cff80ff80" .. p.name .. "|r") or "|cffff6060nothing usable|r"))
+        for _, e in ipairs(list) do
+            any = true
+            local note = e.why or ((p and p.id == e.id) and "picked" or "")
+            print(string.format("   %s x%d  restores %d  %s", ItemName(e.id), e.owned, e.amount, note))
+        end
+    end
+    if not any then
+        ns.Chat("No food, drink or potions recognised in your bags. Tooltips are read in English only.")
+    end
 end
