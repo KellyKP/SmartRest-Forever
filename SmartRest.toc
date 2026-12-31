@@ -6,6 +6,7 @@
 ## Category: Inventory
 ## X-License: MIT
 ## X-Website: https://github.com/KellyKP/SmartRest-Forever
+## X-Curse-Project-ID: 1922921
 ## SavedVariables: SmartRestDB
 ## IconTexture: Interface\AddOns\SmartRest\Media\Icon
 
