@@ -2,6 +2,7 @@
 --   Food       restores health while you sit (and does not restore mana)
 --   Drink      restores mana while you sit
 --   Food and drink that also give a buff (Well Fed etc.) count too, as long as they heal.
+--   Crafting reagents (raw fish like Mud Snappers, cooking mats) are never Food or Drink.
 --   Health Pot a potion that restores health
 --   Mana Pot   a potion that restores mana
 -- English tooltips only. The scanner only reads; it never changes anything.
@@ -62,6 +63,7 @@ local function Parse(lines, classID, subClassID)
     for _, l in ipairs(lines) do
         local ll = l:lower()
         if ll == "quest item" or ll:find("this item begins a quest", 1, true) then f.quest = true end
+        if ll:find("crafting reagent", 1, true) then f.reagent = true end
     end
 
     if low:find("must remain seated", 1, true) then
@@ -143,6 +145,10 @@ function S:Scan()
                 elseif avoidQuest and facts.quest then why = "quest item"
                 elseif not ns.Protection:CanSelect(id, count) then why = "protected" end
                 for cat, amount in pairs(Amounts(facts)) do
+                    local why = why
+                    if not why and facts.reagent and (cat == "food" or cat == "drink") then
+                        why = "crafting reagent"
+                    end
                     seen[#seen + 1] = { cat = cat, id = id, amount = amount, owned = count, why = why }
                     if not why then
                         local best = picks[cat]

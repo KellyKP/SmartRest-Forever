@@ -2,10 +2,10 @@
 ## Title: SmartRest
 ## Notes: Keeps your Food, Drink, Health Pot and Mana Pot macros pointed at the best item in your bags. Protect items you never want used.
 ## Author: Kelly Cleveland
-## Version: 1.0.0
+## Version: @project-version@
 ## Category: Inventory
-## Category-enUS: Inventory
 ## X-License: MIT
+## X-Website: https://github.com/KellyKP/SmartRest-Forever
 ## SavedVariables: SmartRestDB
 ## IconTexture: Interface\AddOns\SmartRest\Media\Icon
 

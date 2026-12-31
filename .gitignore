@@ -1,7 +1,32 @@
-*.zip
+# Only the addon itself goes to GitHub: everything is ignored unless listed below.
+/*
+
+# the addon
+!/SmartRest.toc
+!/*.lua
+!/Media/
+!/README.md
+!/CHANGELOG.md
+!/LICENSE
+
+# pictures for the README (not part of the addon)
+!/docs/
+
+# repo housekeeping and the CurseForge packager's settings
+!/.gitignore
+!/.gitattributes
+!/.pkgmeta
+
+# never, even inside the addon folders
 .DS_Store
 Thumbs.db
 desktop.ini
-Build/
-CLAUDE.md
-tools/
+*.psd
+*.kra
+*.xcf
+*.tmp
+*.bak
+*~
+
+# (stays local: tools/ build script and banner art, Build/ test copies,
+#  CURSEFORGE.md the CurseForge description, and CLAUDE.md notes)

@@ -2,21 +2,23 @@
 
 ## 1.0.0
 
-First release.
+First public release.
 
 ### New
-
-- Four character macros, kept up to date for you: **Food**, **Drink**, **Health Pot** and **Mana Pot**. Each one is just `/use item:<id>` for the best matching item in your bags, with `#showtooltip` so the button shows the item. Drag them onto your action bars or crossbar once; SmartRest keeps them pointed at the right item.
-- Food is food that restores health while you sit. Drink restores mana while you sit. Items that restore both go to Drink. Health Pot and Mana Pot are potions that restore health or mana.
-- Buff food and drink (Well Fed and similar) count too, as long as they heal or restore mana.
-- On-screen warnings: pressing Food or Drink in combat tells you that you can't eat or drink in combat, and pressing any of the four macros with nothing usable in your bags tells you that you're out (for example, "Out of health potions!"). This works in combat too, even when the potion runs out mid-fight. You can turn the warnings off.
-- The item with the largest restoration amount wins. Items above your level are ignored. Quest items are avoided by default.
-- Macros only change out of combat. If your bags change in combat, the update waits until combat ends.
-- Protected items: for any item, choose **Allow** (normal), **Never consume**, or **Reserve** a quantity (SmartRest uses it only while you own more than that). Rules are saved by item ID.
-- One settings page under Options > AddOns > SmartRest: a switch for each macro, Avoid quest items, On-screen warnings, Scan now, what each macro currently points at, and the protected-items list.
-- Commands: `/smartrest`, `/smartrest scan`, `/smartrest why`, `/smartrest never|allow|reserve <item id or link> [amount]`, `/smartrest protected`.
+- **Four macros, kept up to date for you:** Food, Drink, Health Pot and Mana Pot. Drag them onto your action bars or crossbar once, and SmartRest keeps each one pointed at the best item in your bags.
+- **The best item wins:** the one that restores the most, out of everything you can use at your level.
+  - Food heals you while you sit, and buff food (Well Fed and the like) counts as long as it heals.
+  - Drink restores mana while you sit; something that restores both counts as Drink.
+  - Health Pot and Mana Pot use your strongest potion.
+- **Your materials are safe:** crafting reagents (raw fish like Mud Snappers, cooking mats) are never used as Food or Drink, and quest items are avoided by default.
+- **On-screen warnings:** "Out of food!", "Out of drinks!", "Out of health potions!" or "Out of mana potions!" when you press a button with nothing left, even mid-fight, and "Can't eat in combat!" or "Can't drink in combat!" when you try. They can be turned off.
+- **A second look before "Out of":** if a button's item ran out but you have another one, it switches on the spot and tells you to press again. In combat, it says what it'll switch to when the fight ends.
+- **A red X on empty buttons,** so an empty one can't be mistaken for one that still has an item.
+- **Protected items:** mark anything Never consume, or Reserve a number to keep back. Set rules on the settings page or with commands; they're saved by item and shared by all your characters.
+- **Safe in combat:** macros only change out of combat, and anything looted during a fight goes into them as soon as it ends. They also keep up with items whose details load slowly after login, and wait for the /macro window to close.
+- **One settings page** under Options > AddOns > SmartRest.
+- **Commands:** `/smartrest`, `/smartrest scan`, `/smartrest why`, `/smartrest never|allow|reserve <item> [amount]` and `/smartrest protected`.
 
 ### Known limits
-
-- English item tooltips only.
-- Protecting items is done on the settings page or with commands, not from the controller bag menu (the game's menu does not allow addons to add entries without breaking controller focus).
+- English game client only, since SmartRest reads item tooltips.
+- Protecting items is done on the settings page or with commands, not from the controller bag menu.
