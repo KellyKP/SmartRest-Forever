@@ -76,15 +76,11 @@ SmartRest's settings are also in Options > AddOns > SmartRest: a switch for each
 <a id="bug"></a>
 <p align="center"><img src="docs/banner_bug.png" alt="Reporting a bug" width="100%"></p>
 
-Open an issue at [github.com/KellyKP/SmartRest-Forever/issues](https://github.com/KellyKP/SmartRest-Forever/issues). Say what you were doing, paste what `/smartrest why` prints if it's about a macro's pick, and paste any error text (turn on Lua errors with `/console scriptErrors 1`).
+Please [open an issue on GitHub](https://github.com/KellyKP/SmartRest-Forever/issues) with what you did, a screenshot, and the output of `/smartrest why`.
 
 <a id="credits"></a>
 <p align="center"><img src="docs/banner_credits.png" alt="Credits" width="100%"></p>
 
-- Made by **KellyKP**.
-- World of Warcraft belongs to Blizzard Entertainment. SmartRest is a fan-made addon and isn't affiliated with or endorsed by Blizzard.
+- Banner lettering in [Fredoka](https://fonts.google.com/specimen/Fredoka) by the Fredoka Project Authors (SIL Open Font License).
 
-<a id="license"></a>
-<p align="center"><img src="docs/banner_license.png" alt="License" width="100%"></p>
-
-MIT. See [LICENSE](LICENSE).
+Made with AI assistance. Open source under the [MIT License](LICENSE). So dive in and play around with it! SmartRest is an unofficial fan-made addon, not made or endorsed by Blizzard Entertainment.

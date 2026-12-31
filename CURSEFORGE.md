@@ -1,5 +1,3 @@
-<!-- Paste into the CurseForge description (Markdown). The banners load from GitHub, so push docs/ first. -->
-
 A food, drink and potion addon for **World of Warcraft: Forever** that always reaches for the right item.
 
 SmartRest keeps four macros, **Food**, **Drink**, **Health Pot** and **Mana Pot**, pointed at the best item in your bags. Drag them onto your bars once and forget about them: as you level, loot and eat, each button keeps using the best thing you're carrying, tells you when you're out, and leaves alone anything you're saving.
@@ -65,13 +63,10 @@ SmartRest's settings are also in Options > AddOns > SmartRest: a switch for each
 
 ![Reporting a bug](https://raw.githubusercontent.com/KellyKP/SmartRest-Forever/main/docs/cf/banner_bug.png)
 
-Open an issue at [github.com/KellyKP/SmartRest-Forever/issues](https://github.com/KellyKP/SmartRest-Forever/issues). Say what you were doing, paste what `/smartrest why` prints if it's about a macro's pick, and paste any error text (turn on Lua errors with `/console scriptErrors 1`).
+Please [open an issue on GitHub](https://github.com/KellyKP/SmartRest-Forever/issues) with what you did, a screenshot, and the output of `/smartrest why`.
 
 ![Credits](https://raw.githubusercontent.com/KellyKP/SmartRest-Forever/main/docs/cf/banner_credits.png)
 
-- Made by **KellyKP**.
-- World of Warcraft belongs to Blizzard Entertainment. SmartRest is a fan-made addon and isn't affiliated with or endorsed by Blizzard.
+- Banner lettering in [Fredoka](https://fonts.google.com/specimen/Fredoka) by the Fredoka Project Authors (SIL Open Font License).
 
-![License](https://raw.githubusercontent.com/KellyKP/SmartRest-Forever/main/docs/cf/banner_license.png)
-
-MIT. See [LICENSE](https://github.com/KellyKP/SmartRest-Forever/blob/main/LICENSE).
+Made with AI assistance. Open source under the [MIT License](https://github.com/KellyKP/SmartRest-Forever/blob/main/LICENSE). So dive in and play around with it! SmartRest is an unofficial fan-made addon, not made or endorsed by Blizzard Entertainment.

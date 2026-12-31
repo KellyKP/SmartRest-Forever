@@ -1,7 +1,7 @@
 ## Interface: 16001
 ## Title: SmartRest
 ## Notes: Keeps your Food, Drink, Health Pot and Mana Pot macros pointed at the best item in your bags. Protect items you never want used.
-## Author: Kelly Cleveland
+## Author: Stellar Kaiju
 ## Version: @project-version@
 ## Category: Inventory
 ## X-License: MIT
